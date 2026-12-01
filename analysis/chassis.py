@@ -1,74 +1,79 @@
+
 class Chassis:
     """
-    Chassis long side aligned along x-axis, all points relative to center
+    Coordinate system:
+        +x: forward
+        +y: left
+        +z: upward
+
+    All distances in meters.
     """
-    def __init__(self, hardpoints, tireWidth, cg):
-        self.hardpoints = []
+
+    def __init__(self, hardpoints, tireWidth, cg=None):
+        self.hardpoints = {}
+
+        for name, point in hardpoints.items():
+            if isinstance(point, dict):
+                self.hardpoints[name] = (
+                    point["x"],
+                    point["y"],
+                    point["z"]
+                )
+            else:
+                self.hardpoints[name] = tuple(point)
+
         self.tireWidth = tireWidth
-        self.cg = cg #center of gravity (x, y, z)
+        self.cg = cg
+
     def addComponent(self, jointName, x, y, z):
-        self.hardpoints.append({jointName: [x, y, z]})
+        self.hardpoints[jointName] = (x, y, z)
+
     def getComponent(self, jointName):
-        return self.hardpoints[self.hardpoints.index(jointName)]
-    def assignWheelCenters(self, frontLeftCoord, frontRightCoord, backLeftCoord, backRightCoord):
-        self.hardpoints.append({"FRONT_TIRE_LEFT" : frontLeftCoord})
-        self.hardpoints.append({"BACK_TIRE_LEFT": backLeftCoord})
-        self.hardpoints.append({"FRONT_TIRE_RIGHT": frontRightCoord})
-        self.hardpoints.append({"BACK_TIRE_RIGHT": backRightCoord})
-        return
+        return self.hardpoints[jointName]
+
+    def assignWheelCenters(
+        self,
+        frontLeftCoord,
+        frontRightCoord,
+        backLeftCoord,
+        backRightCoord
+    ):
+        self.hardpoints["FRONT_TIRE_LEFT"] = tuple(frontLeftCoord)
+        self.hardpoints["FRONT_TIRE_RIGHT"] = tuple(frontRightCoord)
+        self.hardpoints["BACK_TIRE_LEFT"] = tuple(backLeftCoord)
+        self.hardpoints["BACK_TIRE_RIGHT"] = tuple(backRightCoord)
+
     def _wheelbase(self):
-        try: 
-            Y_FRONT = (self.hardpoints['FRONT_TIRE_RIGHT'][1] + self.hardpoints['FRONT_TIRE_LEFT'][1]) / 2
-            Y_BACK = (self.hardpoints['BACK_TIRE_RIGHT'][1] + self.hardpoints['BACK_TIRE_LEFT'][1]) / 2
-            return Y_FRONT - Y_BACK
-        except:
-            raise ValueError("Tire center positions not specified, use assignWheelCenters")
+        front = self._frontAxleCenter()
+        back = self._backAxleCenter()
+        return front[0] - back[0]
+
     def _frontTrackWidth(self):
-        try:
-            return self.hardpoints['FRONT_TIRE_RIGHT'][1] - self.hardpoints['FRONT_TIRE_LEFT'][1]
-        except:
-            raise ValueError("Tire center positions not specified, use assignWheelCenters")
+        return (
+            self.hardpoints["FRONT_TIRE_LEFT"][1]
+            - self.hardpoints["FRONT_TIRE_RIGHT"][1]
+        )
+
     def _backTrackWidth(self):
-        try:
-            return self.hardpoints['BACK_TIRE_RIGHT'][1] - self.hardpoints['BACK_TIRE_LEFT'][1]
-        except:
-            raise ValueError("Tire center positions not specified, use assignWheelCenters")
+        return (
+            self.hardpoints["BACK_TIRE_LEFT"][1]
+            - self.hardpoints["BACK_TIRE_RIGHT"][1]
+        )
+
     def _frontAxleCenter(self):
+        left = self.hardpoints["FRONT_TIRE_LEFT"]
+        right = self.hardpoints["FRONT_TIRE_RIGHT"]
+
         return [
-            (self.hardpoints["FRONT_TIRE_LEFT"][0] + self.hardpoints["FRONT_TIRE_RIGHT"][0]) / 2,
-            (self.hardpoints["FRONT_TIRE_LEFT"][1] + self.hardpoints["FRONT_TIRE_RIGHT"][1]) / 2,
-            (self.hardpoints["FRONT_TIRE_LEFT"][2] + self.hardpoints["FRONT_TIRE_RIGHT"][2]) / 2,
+            (left[i] + right[i]) / 2
+            for i in range(3)
         ]
+
     def _backAxleCenter(self):
+        left = self.hardpoints["BACK_TIRE_LEFT"]
+        right = self.hardpoints["BACK_TIRE_RIGHT"]
+
         return [
-            (self.hardpoints["BACK_TIRE_LEFT"][0] + self.hardpoints["BACK_TIRE_RIGHT"][0]) / 2,
-            (self.hardpoints["BACK_TIRE_LEFT"][1] + self.hardpoints["BACK_TIRE_RIGHT"][1]) / 2,
-            (self.hardpoints["BACK_TIRE_LEFT"][2] + self.hardpoints["BACK_TIRE_RIGHT"][2]) / 2
+            (left[i] + right[i]) / 2
+            for i in range(3)
         ]
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
