@@ -17,7 +17,7 @@ scenarios = [
     ("Fast Sweeper",    18.0,   1.40),
 ]
 
-print(f"Kinematic vs Slip-Compensated Wheel Steer Angles (@ {ack_ref:.0f}% Ack)")
+print(f"Steer angles at {ack_ref:.0f}% Ackermann:")
 for name, R, ay_g in scenarios:
     d_out_kin = math.atan(L / (R + 0.5 * T))
     d_in_kin = ackermann_inner_angle(d_out_kin, ack_ref, T, L)
@@ -25,29 +25,28 @@ for name, R, ay_g in scenarios:
 
     op = vehicle.solve_fixed_corner(R, ay_g, ack_ref)
     if op is None:
-        print(f"{name:16s} (R={R:5.2f}m, {ay_g:.2f}G): saturated")
+        print(f"  {name} (R={R}m, {ay_g:.2f}G): saturated")
         continue
 
     d_in, d_out = op["delta_deg"]["LEFT"], op["delta_deg"]["RIGHT"]
     extra = 0.5 * (d_in + d_out) - avg_kin
     print(
-        f"{name:16s} (R={R:5.2f}m, {ay_g:.2f}G, v={op['V']:4.1f}m/s) | "
-        f"Kin avg: {avg_kin:5.2f} deg | Slip In/Out: {d_in:5.2f}/{d_out:5.2f} deg ({extra:+.2f} deg) | "
-        f"Drag: {op['drag_total']:5.1f} N (F:{op['drag_front']:3.0f} R:{op['drag_rear']:3.0f})"
+        f"  {name} (R={R}m, {ay_g:.2f}G, v={op['V']:.1f} m/s): "
+        f"kin avg={avg_kin:.2f} deg, slip in/out={d_in:.2f}/{d_out:.2f} deg ({extra:+.2f}), "
+        f"drag={op['drag_total']:.1f} N (F={op['drag_front']:.0f}, R={op['drag_rear']:.0f})"
     )
 
-print("\nTrue Cornering Limit Comparison Across Ackermann %  (F = Front-limited, R = Rear-limited)")
-header = f"{'Corner':18s} | " + " | ".join(f"{a:4.0f}% Ack".center(14) for a in (0, 30, 50, 70, 100))
-print(header)
-print("-" * len(header))
+print("\nCornering limits vs Ackermann % (F=front-limited, R=rear-limited):")
+acks = (0.0, 30.0, 50.0, 70.0, 100.0)
+print("Corner".ljust(18) + "".join(f"{int(a):>10d}%" for a in acks))
 
 for name, R in (("Hairpin (4.5m)", 4.5), ("Skidpad (9.125m)", 9.125), ("Sweeper (18.0m)", 18.0)):
-    cols = []
-    for ack in (0.0, 30.0, 50.0, 70.0, 100.0):
+    row = name.ljust(18)
+    for ack in acks:
         lim = vehicle.find_corner_limit(R, ack)
         if lim is None:
-            cols.append("N/A".center(14))
+            row += f"{'N/A':>11s}"
         else:
             tag = "F" if "Front" in lim["limiter"] else ("R" if "Rear" in lim["limiter"] else "L")
-            cols.append(f"{lim['ay_g']:.3f}G ({tag})".center(14))
-    print(f"{name:18s} | " + " | ".join(cols))
+            row += f"{lim['ay_g']:.3f}G({tag})".rjust(11)
+    print(row)

@@ -57,7 +57,9 @@ if __name__ == "__main__":
     for fz in (250.0, 671.8, 1050.0):
         fys = [tire.lateral_force(math.radians(a), fz, 0.0) for a in alphas]
         i = int(np.argmax(fys))
-        print(f"Fz={fz:6.1f} N | Peak Fy={fys[i]:7.1f} N (mu={fys[i]/fz:.3f}) @ alpha={alphas[i]:.2f} deg")
+        print(f"Fz={fz:.1f} N: peak Fy={fys[i]:.1f} N (mu={fys[i]/fz:.3f}) at {alphas[i]:.2f} deg")
 
-    print(f"Camber -2 deg -> Fy={tire.lateral_force(0.0, 671.8, math.radians(-2.0)):+.1f} N | "
-          f"+2 deg -> Fy={tire.lateral_force(0.0, 671.8, math.radians(+2.0)):+.1f} N")
+    print(
+        f"Camber -2 deg: {tire.lateral_force(0.0, 671.8, math.radians(-2.0)):+.1f} N, "
+        f"+2 deg: {tire.lateral_force(0.0, 671.8, math.radians(+2.0)):+.1f} N"
+    )

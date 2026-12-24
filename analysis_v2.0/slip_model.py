@@ -455,13 +455,15 @@ if __name__ == "__main__":
     op = veh.solve_fixed_corner(R=9.125, ay_g=1.25, ack_pct=40.0)
     d_fl, d_fr = veh.front_steer_pair(op["d_out_rad"], ack_pct=40.0)
     chk = veh.solve_from_steer_angles(d_fl, d_fr, vx=op["vx"])
-    print(f"Cross-check (Skidpad 1.25G): R={chk['R']:.4f} m (err={abs(chk['R']-9.125):.5f} m) | "
-          f"Drag diff={abs(op['drag_total'] - chk['drag_total']):.5f} N\n")
+    print(
+        f"Skidpad 1.25G check: R={chk['R']:.4f} m (err={abs(chk['R'] - 9.125):.5f}), "
+        f"drag diff={abs(op['drag_total'] - chk['drag_total']):.5f} N\n"
+    )
 
     for name, R in (("Hairpin", 4.5), ("Skidpad", 9.125), ("Sweeper", 18.0)):
         lim = veh.find_corner_limit(R, ack_pct=40.0)
         print(
-            f"{name:8s} (R={R:5.2f}m) | Max: {lim['ay_g']:.3f} G [{lim['limiter']}] | "
-            f"Steer In/Out: {lim['delta_deg']['LEFT']:.1f}/{lim['delta_deg']['RIGHT']:.1f} deg | "
-            f"Flags: {lim['validity_flags']}"
+            f"{name} (R={R}m): max {lim['ay_g']:.3f}G ({lim['limiter']}), "
+            f"steer={lim['delta_deg']['LEFT']:.1f}/{lim['delta_deg']['RIGHT']:.1f} deg, "
+            f"flags={lim['validity_flags']}"
         )

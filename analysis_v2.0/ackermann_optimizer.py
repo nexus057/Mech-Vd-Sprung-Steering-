@@ -18,10 +18,12 @@ corners = [
 colors = ["tab:blue", "tab:orange", "tab:green"]
 fig, axes = plt.subplots(2, 2, figsize=(13, 9))
 
-print("Hardpoint-Agnostic Ackermann Sweep (MFeval .tir Table)")
-print(f"Car: m={VEHICLE['mass_total']}kg | F/R={VEHICLE['cg_front_frac']*100:.0f}/"
-      f"{(1-VEHICLE['cg_front_frac'])*100:.0f} | Tr={VEHICLE['track_rear']}m | "
-      f"LLTD={VEHICLE['front_lltd']*100:.2f}%\n")
+print("Ackermann Sweep (Hoosier R20 10psi)")
+print(
+    f"Mass: {VEHICLE['mass_total']} kg, "
+    f"F/R: {VEHICLE['cg_front_frac']*100:.0f}/{(1-VEHICLE['cg_front_frac'])*100:.0f}, "
+    f"Tr: {VEHICLE['track_rear']} m, LLTD: {VEHICLE['front_lltd']*100:.2f}%\n"
+)
 
 for i, (label, R, op_g) in enumerate(corners):
     max_g = []
@@ -35,7 +37,7 @@ for i, (label, R, op_g) in enumerate(corners):
     steer_avg = []
 
     for ack in ack_range:
-        # 1. True steady-state cornering limit (dynamic Fz & camber)
+        # cornering limit
         lim = vehicle.find_corner_limit(R, ack)
         if lim is not None:
             max_g.append(lim["ay_g"])
@@ -46,7 +48,7 @@ for i, (label, R, op_g) in enumerate(corners):
             max_g.append(np.nan)
             limiters.append("None")
 
-        # 2. Fixed operating corner (same R AND same ay_g across all Ackermann %)
+        # fixed operating point
         op = vehicle.solve_fixed_corner(R, op_g, ack)
         if op is not None:
             drag_tot.append(op["drag_total"])
@@ -71,14 +73,16 @@ for i, (label, R, op_g) in enumerate(corners):
     dom_limiter = max(set(limiters), key=limiters.count)
 
     print(
-        f"{label:24s} -> Max: {max_g[idx_best_g]:.3f}G @ {ack_range[idx_best_g]:5.1f}% Ack "
+        f"{label}: max {max_g[idx_best_g]:.3f}G at {ack_range[idx_best_g]:.1f}% ack "
         f"(spread {spread:.2f}%, {dom_limiter})"
     )
     print(
-        f"{'':24s}    @{op_g:.2f}G Min Drag: {drag_tot[idx_min_d]:.1f} N "
-        f"(F:{drag_front[idx_min_d]:.0f} + R:{drag_rear[idx_min_d]:.0f}) @ {ack_range[idx_min_d]:5.1f}% Ack "
-        f"| Clamps: {sorted(clamp_flags)}"
+        f"  at {op_g:.2f}G: min drag {drag_tot[idx_min_d]:.1f} N "
+        f"(F={drag_front[idx_min_d]:.0f}, R={drag_rear[idx_min_d]:.0f}) "
+        f"at {ack_range[idx_min_d]:.1f}% ack"
     )
+    if clamp_flags:
+        print(f"  tire table limits hit: {', '.join(sorted(clamp_flags))}")
 
     c = colors[i]
     axes[0, 0].plot(ack_range, g_pct, color=c, label=f"{label} [{dom_limiter}]")
@@ -93,7 +97,7 @@ for ax in axes.flat:
     ax.set_xlabel("Ackermann (%)")
     ax.grid(True)
 
-axes[0, 0].set_title("True Steady-State Cornering Limit vs 100% Ack")
+axes[0, 0].set_title("Steady-State Cornering Limit vs 100% Ack")
 axes[0, 0].set_ylabel("Max Lateral G Change (%)")
 axes[0, 0].legend(fontsize=8)
 
