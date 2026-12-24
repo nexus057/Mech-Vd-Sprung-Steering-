@@ -1,0 +1,311 @@
+$ =====================================================================
+$ BULLDOGS RACING BR28 -- HOOSIER R20 16.0x7.5-10, 10 PSI
+$ FINAL RELEASE.  Generated from the frozen model artifacts; this
+$ header is not hand-maintained.
+$
+$ AXES  +X forward, +Y left, +Z up (ISO).  alpha_ISO = -SA_TTC,
+$       gamma_ISO = +IA_TTC, kappa = SL.  Fy_ISO = -FY_TTC,
+$       Fz_ISO = -FZ_TTC, Mx_ISO = +MX_TTC, Mz_ISO = -MZ_TTC.
+$
+$ WHERE EACH SUBSYSTEM'S NUMBERS CAME FROM
+$
+$  PURE LATERAL Fy   this tyre's OWN TTC data (Stage D2b).
+$                    15 of 20 coefficients were free in that fit; the rest are held.
+$  PURE Mz           this tyre's OWN TTC data (Stage B2).
+$                    20 of 27 coefficients were free in that fit; the rest are held.
+$  PURE LONGITUDINAL R20 18.0x6.0-10 DONOR fit, transferred by Stage H.
+$                    6 of 15 coefficients were free in that fit; the rest are held.
+$                    TWO factors, not one:
+$                      sPeak = 0.95188189  on PDX1, PDX2
+$                      sK    = 0.99475956  on PKX1, PKX2
+$                    NO DIRECT SELECTED-TYRE LONGITUDINAL DATA EXISTS
+$                    and no selected-tyre longitudinal validation exists.
+$  COMBINED SLIP     identified from the SAME 18.0x6.0-10 donor's own
+$                    combined-slip episodes (C5_PLUS_LOAD /
+$                    CY3_SLOPE_ALPHA_SHAPE). NOT borrowed from a
+$                    published tyre. NO selected-tyre combined-slip data
+$                    exists, so this is a cross-tyre transfer.
+$  OVERTURNING Mx    MEASURED ON THIS TYRE (MX3_PLUS_FY).
+$                    The only non-pure-slip subsystem that is.
+$  ROLLING My        NOT MEASURED -- no MY channel exists in any of the
+$                    28 TTC sources. QSY1..QSY8 are DISABLED (zero), so
+$                    this model asserts no rolling resistance rather than
+$                    a generic one nobody chose.
+$  TURN SLIP         NOT MEASURED -- no turn-slip channel exists. All 19
+$                    coefficients are DISABLED (zero), verified to make
+$                    useMode 112 identical to 111 rather than active.
+$  COMBINED Mz       SSZ1..SSZ4 disabled: only 2 of 169 cells gave an
+$                    interpretable regression.
+$
+$ USE
+$  THIS FILE IS 10 PSI ONLY. Four single-pressure files are the
+$  authoritative representation. PRESMIN/PRESMAX below are this
+$  setpoint's own measured cluster (9.393 - 10.360 psi). Evaluating
+$  this file at another nominal pressure does NOT reproduce that
+$  pressure's authoritative model -- measured at up to 334 N of Fy.
+$  Do not interpolate between the four files.
+$
+$  VALIDITY  Fz 212-1110 N, alpha -11.82/+11.82 deg, gamma -4.00/+4.00 deg,
+$            kappa -0.2056/+0.1795. MFeval SATURATES at these limits.
+$  MODE      validated with MFeval useMode 111 (limits on, alpha-star
+$            off, turn slip off). MFeval ignores the USE_MODE field
+$            below; a consumer that honours it must still evaluate in
+$            the mode this model was validated in.
+$
+$ MFeval agreement is IMPLEMENTATION agreement. It is not experimental
+$ validation and nothing in this release claims otherwise.
+$
+$ Per-parameter provenance : automation/FINAL_PARAMETER_PROVENANCE.csv
+$ Limitations              : automation/FINAL_MODEL_LIMITATIONS.md
+$ Release certification    : automation/FINAL_RELEASE_CERTIFICATION.json
+$ =====================================================================
+[MDI_HEADER]
+FILE_TYPE        = 'tir'
+FILE_VERSION     =  3.0
+FILE_FORMAT      = 'ASCII'
+! : TIRE_VERSION :  MF6.1
+! : COMMENT :         R20_16.0x7.5-10_Lat_R9Run2Transient.mat : d3659b5228fe5e56f51ef5aa0eb79c61
+! : COMMENT :         R20_16.0x7.5-10_Lat_R9Run4Test1a.mat : d7c0c77cdb3cd096b7d497185e4b7634
+! : COMMENT :         R20_16.0x7.5-10_Lat_R9Run5Test1b.mat : a6d64865b97367b429abd674144b4081
+! : COMMENT :         R20_16.0x7.5-10_Lat_R9Run6Test2.mat : 5beb9ac7c41a5de2512caff4b837df32
+! : COMMENT :         R20_16.0x6.0-10_Lat_R9Run13Transient.mat : ceb92084cda8c8656c813e3e68094309
+! : COMMENT :         R20_16.0x6.0-10_Lat_R9Run14Test1.mat : c0fcaf2ac56ba032516ba87951725661
+! : COMMENT :         R20_16.0x6.0-10_Lat_R9Run15Test2.mat : 7d88cc258df352702e5e7fdf65dfa912
+! : COMMENT :         R20_18.0x6.0-10_Lat_R9Run30Transient.mat : 5cdf16496ff2104878403db35f569627
+! : COMMENT :         R20_18.0x6.0-10_Lat_R9Run31Test1.mat : f9aafc9285ad6cc43016926029007ae7
+! : COMMENT :         R20_18.0x6.0-10_Lat_R9Run32Test2.mat : 3a1e81da21b0cc6ff87848055825d229
+! : COMMENT :         R20_18.0x6.0-10_Long_R9Run71WarmUp.mat : 66c3d72a581970fa052c8993a997ee25
+! : COMMENT :         R20_18.0x6.0-10_Long_R9Run72Test1.mat : 4fec5e254ce86991381f23f22770388a
+! : COMMENT :         R20_18.0x6.0-10_Long_R9Run73Test2.mat : 469224d8e075f44cfa172c4a3aee1d88
+! : COMMENT :         R20_16.0x7.5-10_Lat_R9Run6Raw.mat : 6bcab446e88641caf6524243c94659ae
+! : COMMENT :         R20_16.0x6.0-10_Lat_R9Run15Raw.mat : 48bbfdbb396c3f2ddaaedd60309b7fdf
+! : COMMENT :         R20_18.0x6.0-10_Lat_R9Run32Raw.mat : 34d7a6cf3b12a3760e5cb3f6160819d4
+$-----------------------------------------------------------------UNITS
+[UNITS]
+LENGTH                   = 'meter'
+FORCE                    = 'Newton'
+ANGLE                    = 'radians'
+MASS                     = 'kg'
+TIME                     = 'second'
+PRESSURE                 = 'Pascal'
+$-----------------------------------------------------------------MODEL
+[MODEL]
+LONGVL                    = 11                    $TTC Round 9 reference speed -- verified inert under MFeval (LMUV = 0)
+VXLOW                     = 1                     $MFeval low-speed threshold, written explicitly rather than inherited
+PROPERTY_FILE_FORMAT     = 'MF6.1'
+FITTYP                   =  61                      $Magic Formula version (61 = MF6.1) -- required by MFeval's readTIR; omitting this causes MFeval to silently default FITTYP=0 and reject the file
+USE_MODE                 =  4                       $Tyre use switch (IUSED)
+$-----------------------------------------------------------------DIMENSIONS
+[DIMENSION]
+UNLOADED_RADIUS          =  0.2015                  $Free tyre radius -- in-house measured (RL-vs-Fz extrapolation, this tire's own Transient/spring-rate file, v44 live derivation)
+WIDTH                    =  0.190                    $Nominal section width of the tyre
+RIM_RADIUS               =  0.1270                  $Nominal rim radius
+$-----------------------------------------------------------------OPERATING_CONDITIONS
+[OPERATING_CONDITIONS]
+INFLPRES                 =  68947.6               $Tyre inflation pressure
+NOMPRES                  =  68947.6               $Nominal tyre inflation pressure
+$-----------------------------------------------------------------INFLATION_PRESSURE_RANGE
+[INFLATION_PRESSURE_RANGE]
+PRESMIN                   = 64762.4807            $p01 of measured pressure at the 10 psi setpoint -- THIS FILE IS 10 PSI ONLY
+PRESMAX                   = 71429.7136            $p99 of measured pressure at the 10 psi setpoint -- THIS FILE IS 10 PSI ONLY
+$-----------------------------------------------------------------VERTICAL
+[VERTICAL]
+FNOMIN                   =  671.8                   $Nominal wheel load
+VERTICAL_STIFFNESS       =  101146.7               $Tyre vertical stiffness (derived from Hoosier spring rate data; extrapolated to FSAE load range -- see script)
+$-----------------------------------------------------------------SCALING
+[SCALING_COEFFICIENTS]
+LFZO                      =  1   $unity -- no user scaling is applied anywhere in this project
+LCX                       =  1   $unity -- no user scaling is applied anywhere in this project
+LMUX                      =  0.67   $unity -- no user scaling is applied anywhere in this project
+LEX                       =  1   $unity -- no user scaling is applied anywhere in this project
+LKX                       =  1   $unity -- no user scaling is applied anywhere in this project
+LHX                       =  1   $unity -- no user scaling is applied anywhere in this project
+LVX                       =  1   $unity -- no user scaling is applied anywhere in this project
+LCY                       =  1   $unity -- no user scaling is applied anywhere in this project
+LMUY                      =  0.67   $unity -- no user scaling is applied anywhere in this project
+LEY                       =  1   $unity -- no user scaling is applied anywhere in this project
+LKY                       =  1   $unity -- no user scaling is applied anywhere in this project
+LHY                       =  1   $unity -- no user scaling is applied anywhere in this project
+LVY                       =  1   $unity -- no user scaling is applied anywhere in this project
+LGAY                      =  1   $unity -- no user scaling is applied anywhere in this project
+LTR                       =  1   $unity -- no user scaling is applied anywhere in this project
+LRES                      =  1   $unity -- no user scaling is applied anywhere in this project
+LGAZ                      =  1   $unity -- no user scaling is applied anywhere in this project
+LXAL                      =  1   $unity -- no user scaling is applied anywhere in this project
+LYKA                      =  1   $unity -- no user scaling is applied anywhere in this project
+LVYKA                     =  1   $unity -- no user scaling is applied anywhere in this project
+LS                        =  1   $unity -- no user scaling is applied anywhere in this project
+LSGKP                     =  1   $unity -- no user scaling is applied anywhere in this project
+LSGAL                     =  1   $unity -- no user scaling is applied anywhere in this project
+LGYR                      =  1   $unity -- no user scaling is applied anywhere in this project
+$-----------------------------------------------------------------LONGITUDINAL_FORCE
+[LONGITUDINAL_COEFFICIENTS]
+PCX1                      =  1.92365   $F donor held provenance value -- not in the donor fit's freeNames, not fitted
+PDX1                      =  2.14954   $F donor direct fit, then Stage-H sPeak = 0.95188189 -- donor-transferred, not this tyre
+PDX2                      =  0.0636085   $F donor direct fit, then Stage-H sPeak = 0.95188189 -- donor-transferred, not this tyre
+PDX3                      =  3.94592   $F donor held provenance value -- not in the donor fit's freeNames, not fitted
+PEX1                      =  0.441077   $F donor held provenance value -- not in the donor fit's freeNames, not fitted
+PEX2                      =  -0.222078   $F donor held provenance value -- not in the donor fit's freeNames, not fitted
+PEX3                      =  0   $F donor HELD AT ZERO -- the term was not implemented until Stage G (TIRE-AUDIT-019); never fitted
+PEX4                      =  0.579056   $F donor held provenance value -- not in the donor fit's freeNames, not fitted
+PKX1                      =  43.4821   $F donor direct fit, then Stage-H sK = 0.99475956 -- donor-transferred, not this tyre
+PKX2                      =  -6.58542   $F donor direct fit, then Stage-H sK = 0.99475956 -- donor-transferred, not this tyre
+PKX3                      =  0   $F donor reduced-model zero -- dropped by model selection (F6_NO_PKX3)
+PHX1                      =  -0.000676586   $F donor direct fit -- the 18.0x6.0-10 donor's own data, not this tyre
+PHX2                      =  -0.00105195   $F donor direct fit -- the 18.0x6.0-10 donor's own data, not this tyre
+PVX1                      =  0   $F donor held provenance value -- not in the donor fit's freeNames, not fitted
+PVX2                      =  0   $F donor held provenance value -- not in the donor fit's freeNames, not fitted
+PPX1                     =  -0.8317   $pressure term derived from the longitudinal DONOR, not this tyre
+PPX2                     =  -2.2831   $pressure term derived from the longitudinal DONOR, not this tyre
+PPX3                     =  -0.3726   $pressure term derived from the longitudinal DONOR, not this tyre
+PPX4                     =  -0.4968   $pressure term derived from the longitudinal DONOR, not this tyre
+RBX1                      = 15.473582   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RBX2                      = -12.6888398   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RCX1                      = 1.04391691   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+REX1                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+REX2                      = 0.946760395   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RHX1                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RBX3                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+$-----------------------------------------------------------------LATERAL_FORCE
+[LATERAL_COEFFICIENTS]
+PCY1                      =  1.4233   $D2b selected direct fit, shared across pressures
+PDY1                      =  2.52717   $D2b selected direct fit, this pressure
+PDY2                      =  -0.080669   $D2b selected direct fit, this pressure
+PDY3                      =  8   $D2b selected direct fit, this pressure
+PEY1                      =  -0.079446   $D2b selected direct fit, shared across pressures
+PEY2                      =  -0.196609   $D2b selected direct fit, shared across pressures
+PEY3                      =  0.9   $D2b held at a fixed value -- listed in the snapshot's fixedExplicit, not fitted
+PEY4                      =  0   $D2b held at a fixed value -- listed in the snapshot's fixedExplicit, not fitted
+PKY1                      =  -49.5248   $D2b selected direct fit, this pressure
+PKY2                      =  1.78315   $D2b selected direct fit, this pressure
+PKY3                      =  0.24226   $D2b selected direct fit, this pressure
+PHY1                      =  -0.00196099   $D2b selected direct fit, this pressure
+PHY2                      =  0.00279283   $D2b selected direct fit, this pressure
+PHY3                      =  -0.103892   $D2b held -- absent from freeShared and freePerPressure, not fitted
+PVY1                      =  -0.0590714   $D2b selected direct fit, this pressure
+PVY2                      =  0.0690899   $D2b selected direct fit, this pressure
+PVY3                      =  0   $D2b held at a fixed value -- listed in the snapshot's fixedExplicit, not fitted
+PVY4                      =  -1.51947   $D2b selected direct fit, this pressure
+PKY6                      =  -4.83244   $D2b selected direct fit, this pressure
+PKY7                      =  0   $D2b held -- absent from freeShared and freePerPressure, not fitted
+PPY1                     =  0.2020   $D2b pressure term, this tyre's own lateral data -- the only measured pressure group
+PPY2                     =  1.3554   $D2b pressure term, this tyre's own lateral data -- the only measured pressure group
+PPY3                     =  -0.2474   $D2b pressure term, this tyre's own lateral data -- the only measured pressure group
+PPY4                     =  0.1381   $D2b pressure term, this tyre's own lateral data -- the only measured pressure group
+PPY5                     =  0   $D2b pressure term, this tyre's own lateral data -- the only measured pressure group
+RBY1                      = 15.6804931   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RBY2                      = 16.2310308   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RBY3                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RCY1                      = 1.0209384   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+REY1                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+REY2                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RHY1                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RHY2                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RVY1                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RVY2                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RVY3                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RVY4                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RVY5                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RVY6                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+RBY4                      = 0   $Stage-I combined slip, identified from the 18.0x6.0-10 donor -- no selected-tyre combined data exists
+$-----------------------------------------------------------------ALIGNING_MOMENT
+! : COMMENT :       Mz merged from BDR_R20_MzGenerator.m -- see script version header
+! : COMMENT :       and includeMzInProductionTir flag for current validation status.
+[ALIGNING_COEFFICIENTS]
+QBZ1                      =  14.6703   $B2 selected direct fit, this pressure
+QBZ2                      =  0   $B2 held -- not in the snapshot's freeNames, not fitted
+QBZ3                      =  -2.88169   $B2 selected direct fit, this pressure
+QBZ4                      =  0   $B2 reduced-model zero -- removed by model selection (S6_NO_QEZ5_QBZ45)
+QBZ5                      =  0   $B2 reduced-model zero -- removed by model selection (S6_NO_QEZ5_QBZ45)
+QBZ9                      =  25.4157   $B2 selected direct fit, this pressure
+QBZ10                     =  1.1825   $B2 selected direct fit, this pressure
+QCZ1                      =  1.36035   $B2 selected direct fit, this pressure
+QDZ1                      =  0.162995   $B2 selected direct fit, this pressure
+QDZ2                      =  0.0122243   $B2 selected direct fit, this pressure
+QDZ3                      =  -0.618848   $B2 selected direct fit, this pressure
+QDZ4                      =  0   $B2 held -- not in the snapshot's freeNames, not fitted
+QDZ6                      =  0.00149691   $B2 selected direct fit, this pressure
+QDZ7                      =  0.0115344   $B2 selected direct fit, this pressure
+QDZ8                      =  -3.87051   $B2 selected direct fit, this pressure
+QDZ9                      =  1.68815   $B2 selected direct fit, this pressure
+QDZ10                     =  1.54339   $B2 held -- not in the snapshot's freeNames, not fitted
+QDZ11                     =  -1.72128   $B2 held -- not in the snapshot's freeNames, not fitted
+QEZ1                      =  0.53077   $B2 selected direct fit, this pressure
+QEZ2                      =  0.400849   $B2 selected direct fit, this pressure
+QEZ3                      =  -0.497992   $B2 selected direct fit, this pressure
+QEZ4                      =  -0.105375   $B2 selected direct fit, shared across pressures
+QEZ5                      =  0   $B2 reduced-model zero -- removed by model selection (S6_NO_QEZ5_QBZ45)
+QHZ1                      =  -0.00633528   $B2 selected direct fit, this pressure
+QHZ2                      =  0.000755055   $B2 selected direct fit, this pressure
+QHZ3                      =  -0.033879   $B2 selected direct fit, this pressure
+QHZ4                      =  0.0126277   $B2 selected direct fit, this pressure
+SSZ1                      = 0   $combined-Mz disabled -- only 2 of 169 cells gave an interpretable regression
+SSZ2                      = 0   $combined-Mz disabled -- only 2 of 169 cells gave an interpretable regression
+SSZ3                      = 0   $combined-Mz disabled -- only 2 of 169 cells gave an interpretable regression
+SSZ4                      = 0   $combined-Mz disabled -- only 2 of 169 cells gave an interpretable regression
+$-----------------------------------------------------------------END
+$------------------------------------------------------------OVERTURNING_COEFFICIENTS
+[OVERTURNING_COEFFICIENTS]
+QSX1                      = -0.0233161941   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX2                      = 1.69357696   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX3                      = 0.0602578623   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX4                      = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX5                      = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX6                      = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX7                      = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX8                      = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX9                      = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX10                     = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX11                     = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX12                     = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX13                     = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+QSX14                     = 0   $Stage-I overturning, MEASURED ON THIS TYRE
+PPMX1                     = 0   $no pressure dependence of Mx was identified
+$------------------------------------------------------------ROLLING_COEFFICIENTS
+[ROLLING_COEFFICIENTS]
+QSY1                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+QSY2                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+QSY3                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+QSY4                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+QSY5                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+QSY6                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+QSY7                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+QSY8                      = 0                     $My disabled -- no MY channel exists in any of the 28 TTC sources
+$------------------------------------------------------------TURNSLIP_COEFFICIENTS
+[TURNSLIP_COEFFICIENTS]
+PDXP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PDXP2                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PDXP3                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PKYP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PDYP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PDYP2                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PDYP3                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PDYP4                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PHYP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PHYP2                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PHYP3                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PHYP4                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PECP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+PECP2                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+QDTP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+QCRP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+QCRP2                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+QBRP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+QDRP1                     = 0                     $T0 turn slip disabled -- not measured, and 112 == 111 with these values
+$------------------------------------------------------------LONG_SLIP_RANGE
+[LONG_SLIP_RANGE]
+KPUMIN                    = -0.2056             $I validity
+KPUMAX                    = 0.1795              $I validity
+$------------------------------------------------------------SLIP_ANGLE_RANGE
+[SLIP_ANGLE_RANGE]
+ALPMIN                    = -0.206228104        $I validity
+ALPMAX                    = 0.206245558         $I validity
+$------------------------------------------------------------INCLINATION_ANGLE_RANGE
+[INCLINATION_ANGLE_RANGE]
+CAMMIN                    = -0.0698131701       $I validity
+CAMMAX                    = 0.0698131701        $I validity
+$------------------------------------------------------------VERTICAL_FORCE_RANGE
+[VERTICAL_FORCE_RANGE]
+FZMIN                     = 212                 $I validity
+FZMAX                     = 1110                $I validity
+
